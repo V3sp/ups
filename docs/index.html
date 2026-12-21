@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UPS — przegląd wycieków danych</title>
+    <meta
+      name="description"
+      content="Publiczny, prosty przegląd wycieków danych i włamań. Kto ucierpiał, kiedy, jakie dane wyciekły i czy były wśród nich hasła, karty, CVV albo PESEL."
+    />
+    <link rel="icon" href="./assets/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#tresc">Przejdź do treści</a>
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="kicker">Publiczny tracker</p>
+        <h1>UPS — wycieki danych bez żargonu</h1>
+        <p class="lead">
+          Krótka lista: kto ucierpiał, kiedy to się stało i czy wyciekły rzeczy
+          szczególnie wrażliwe, takie jak hasła, karty, kody CVV albo PESEL.
+        </p>
+        <p class="hero-note">
+          Wpisy pochodzą z publicznych źródeł. Krytyczne wycieki są oznaczone od razu,
+          a firmy z kilkoma incydentami mają wspólną historię.
+        </p>
+      </div>
+      <figure class="hero-mascot">
+        <img
+          src="./assets/mascot.jpg"
+          alt="Maskotka UPS: kotka w okularach, z laptopem i gestem zwycięstwa"
+          width="280"
+          height="280"
+        />
+      </figure>
+    </header>
+
+    <main id="tresc">
+      <section class="stats" id="stats" aria-label="Podsumowanie"></section>
+
+      <section class="toolbar" aria-label="Wyszukiwanie i filtry">
+        <label class="search">
+          <span>Szukaj firmy albo opisu</span>
+          <input
+            id="search"
+            type="search"
+            placeholder="np. Lumina, PESEL, hasła"
+            autocomplete="off"
+          />
+        </label>
+        <div class="filters">
+          <label class="check">
+            <input id="filter-poland" type="checkbox" />
+            Tylko Polska
+          </label>
+          <label class="check">
+            <input id="filter-critical" type="checkbox" />
+            Tylko krytyczne wycieki
+          </label>
+          <label>
+            <span>Typ danych</span>
+            <select id="filter-type">
+              <option value="">Wszystkie typy danych</option>
+            </select>
+          </label>
+          <label>
+            <span>Rok</span>
+            <select id="filter-year">
+              <option value="">Wszystkie lata</option>
+            </select>
+          </label>
+          <button id="reset-filters" type="button">Wyczyść filtry</button>
+        </div>
+        <p id="result-count" class="result-count">Wczytywanie…</p>
+      </section>
+
+      <section id="empty-state" class="empty" hidden>
+        <img src="./assets/mascot.jpg" alt="" width="140" height="140" />
+        <h2 id="empty-title">Lista jest jeszcze pusta</h2>
+        <p id="empty-text">
+          Nie ma tu zmyślonych wpisów. Pierwsze sprawdzone wycieki pojawią się po
+          aktualizacji danych.
+        </p>
+      </section>
+
+      <section id="incident-list" class="list" aria-live="polite"></section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        UPS pokazuje publiczne informacje w jednym miejscu. To nie jest porada
+        prawna. Jeśli Twoje dane mogły wyciec, zmień hasła i obserwuj komunikaty
+        firmy oraz CERT Polska.
+      </p>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
